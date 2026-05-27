@@ -1,0 +1,35 @@
+services:
+
+  mysql:
+    image: mysql:8
+    container_name: flight-mysql
+
+    environment:
+      MYSQL_ROOT_PASSWORD: 090405Chaitanya@#
+      MYSQL_DATABASE: flightdb
+
+    ports:
+      - "3307:3306"
+
+  backend:
+    build:
+      context: "./flight backend/flight-service"
+
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/flightdb?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: 090405Chaitanya@#
+      SPRING_DATASOURCE_DRIVER: com.mysql.cj.jdbc.Driver
+
+    ports:
+      - "8085:8085"
+
+    depends_on:
+      - mysql
+
+  frontend:
+    build:
+      context: ./flight-app
+
+    ports:
+      - "3000:80"
